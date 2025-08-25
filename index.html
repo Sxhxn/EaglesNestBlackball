@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1abc9c" />
+  <link rel="icon" href="img/WhatsApp Image 2025-06-09 at 02.46.14.jpeg" />
+  <link rel="apple-touch-icon" href="img/WhatsApp Image 2025-06-09 at 02.46.14.jpeg" />
+  <title>Eagles Nest Blackball League</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <script defer src="script.js"></script>
+  <style>
+    html, body {
+      height: 100%;
+      background: linear-gradient(120deg, #0f172a 0%, #1e293b 100%);
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    }
+    .background {
+      background-size: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.45;
+      filter: blur(3px) brightness(0.7) grayscale(0.2);
+      transition: filter 0.3s;
+    }
+    .bg-hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 0 1rem;
+    }
+    .bg-hero > .bg-black {
+      position: relative;
+      z-index: 1;
+      padding: 3rem 2.5rem;
+      border-radius: 2rem;
+      box-shadow: 0 12px 40px 0 rgba(0,0,0,0.37);
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      backdrop-filter: blur(3px) saturate(1.2);
+      background: rgba(17, 24, 39, 0.85);
+      border: 1.5px solid #334155;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .bg-hero > .bg-black:hover {
+      box-shadow: 0 16px 48px 0 rgba(34,197,94,0.22);
+      transform: translateY(-2px) scale(1.015);
+    }
+    .main-btn {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 16px 0 rgba(34,197,94,0.13);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+    }
+    .main-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 8px 32px 0 rgba(34,197,94,0.22),0 2px 8px 0 rgba(0,0,0,0.16);
+    }
+    section#about {
+      background: linear-gradient(120deg, #1e293b 0%, #334155 60%, #0f172a 100%);
+      padding: 3rem 2rem 3.5rem 2rem;
+      margin-top: -3rem;
+      border-radius: 2rem;
+      box-shadow: 0 8px 32px 0 rgba(0,0,0,0.30);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 2;
+      border: 1.5px solid #475569;
+      backdrop-filter: blur(1.5px);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    section#about:hover {
+      box-shadow: 0 12px 40px 0 rgba(34,197,94,0.18);
+      transform: translateY(-2px) scale(1.01);
+    }
+    section#about h2 {
+      color: #22d3ee;
+      letter-spacing: 0.03em;
+    }
+    section#about p {
+      color: #e0e7ef;
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+    footer {
+      background: #111827;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+      font-size: 1.05rem;
+      border-top: 2px solid #334155;
+      letter-spacing: 0.05em;
+      box-shadow: 0 -2px 16px 0 rgba(0,0,0,0.13);
+    }
+    a {
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+    a:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 4px 16px 0 rgba(34,197,94,0.15);
+    }
+    /* Responsive */
+    @media (max-width: 640px) {
+      .bg-hero > .bg-black {
+        padding: 1.5rem 0.5rem;
+        max-width: 98vw;
+        border-radius: 1rem;
+      }
+      section#about {
+        padding: 1.5rem 0.5rem 2rem 0.5rem;
+        border-radius: 1rem;
+        margin-top: -1.5rem;
+      }
+      h1, h2 {
+        font-size: 2rem !important;
+      }
+      .background {
+        min-height: 100vh;
+        height: 100vh !important;
+      }
+      footer {
+        font-size: 0.95rem;
+        padding: 1.2rem 0.5rem;
+      }
+      .space-x-4 > * {
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+      .space-x-4 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="text-white bg-gray-900">
+
+  <!-- Hero Section -->
+  <section class="bg-hero h-screen relative">
+    <!-- Background image as real element -->
+    <img src="img/55736-503971883_small.mp4" alt="Background" class="background" />
+    <div class="bg-black bg-opacity-60">
+      <h1 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight" style="color:#22d3ee; text-shadow:0 2px 16px #0f172a99;">Eagles Nest Blackball League</h1>
+      <p class="text-xl mb-8 text-gray-200" style="text-shadow:0 1px 8px #0f172a88;">
+        Join the most competitive 8-ball pool league in the region.<br>
+        <span class="text-green-400 font-semibold">Weekly matches.</span>
+        <span class="text-blue-400 font-semibold">Live tables.</span>
+        <span class="text-yellow-400 font-semibold">Real skill.</span>
+      </p>
+      <div class="space-x-4 flex flex-wrap justify-center gap-4">
+        <a href="fixtures.html" class="main-btn bg-green-500 hover:bg-green-600 px-6 py-2 rounded shadow transition inline-block">View Fixtures</a>
+        <a href="table.html" class="main-btn bg-blue-500 hover:bg-blue-600 px-6 py-2 rounded shadow transition inline-block">League Table</a>
+        <a href="results.html" class="main-btn bg-yellow-500 hover:bg-yellow-600 px-6 py-2 rounded shadow transition inline-block">Match Results</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2 class="text-3xl font-bold mb-4">About the League</h2>
+    <p class="text-lg max-w-3xl mx-auto">
+      The Eagles Nest Blackball League hosts some of the finest pool talents weekly. With a structured format, fair rules, and passionate players, it’s the ultimate battleground for cue masters. Spectators welcome!
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Eagles Nest Blackball League. All rights reserved.
+    <a href="adminlogin.html" class="main-btn bg-green-500 hover:bg-green-700 px-6 py-2 rounded shadow transition ml-4 inline-block">Admin</a>
+    <button
+      id="installBtn"
+      style="
+        display: inline-block;
+        position: static;
+        bottom: auto;
+        right: auto;
+        padding: 0.2rem 1.5rem;
+        background: linear-gradient(90deg, #22d3ee 0%, #2563eb 100%);
+        color: #fff;
+        border: none;
+        border-radius: 0.3rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        box-shadow: 0 4px 16px 0 rgba(34,197,94,0.15);
+        cursor: pointer;
+        z-index: 1;
+        margin-left: 1rem;
+        vertical-align: middle;
+        transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+      "
+      onmouseover="this.style.background='linear-gradient(90deg,#2563eb 0%,#22d3ee 100%)';this.style.transform='scale(1.03)';this.style.boxShadow='0 8px 32px 0 rgba(34,197,94,0.22),0 2px 8px 0 rgba(0,0,0,0.16)';"
+      onmouseout="this.style.background='linear-gradient(90deg,#22d3ee 0%,#2563eb 100%)';this.style.transform='scale(1)';this.style.boxShadow='0 4px 16px 0 rgba(34,197,94,0.15)';"
+    >
+      <svg style="vertical-align:middle;margin-right:8px;" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Install App
+    </button>
+  </footer>
+
+  <script>
+    function setHeroHeight() {
+      const hero = document.querySelector('.bg-hero');
+      if (hero) {
+        hero.style.minHeight = window.innerHeight + 'px';
+      }
+    }
+    window.addEventListener('resize', setHeroHeight);
+    window.addEventListener('orientationchange', setHeroHeight);
+    document.addEventListener('DOMContentLoaded', setHeroHeight);
+  </script>
+  <script>
+    // Ensure background image covers full height on mobile browsers with dynamic toolbars
+    function adjustBackgroundHeight() {
+      const bg = document.querySelector('.background');
+      if (bg) {
+        bg.style.height = window.innerHeight + 'px';
+      }
+    }
+    window.addEventListener('resize', adjustBackgroundHeight);
+    window.addEventListener('orientationchange', adjustBackgroundHeight);
+    document.addEventListener('DOMContentLoaded', adjustBackgroundHeight);
+  </script>
+  <script>
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-block';
+      installBtn.addEventListener('click', async () => {
+        installBtn.style.display = 'none';
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        }
+      });
+    });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registered: ', registration);
+          })
+          .catch(function (error) {
+            console.log('ServiceWorker registration failed: ', error);
+          });
+      });
+    }
+  </script>
+</body>
+</html>

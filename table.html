@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>League Table</title>
+</head>
+<style>
+        body {
+                background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+                font-family: 'Segoe UI', Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                color: #fff;
+        }
+
+        h1 {
+                text-align: center;
+                margin-top: 40px;
+                font-size: 2.5em;
+                letter-spacing: 2px;
+                text-shadow: 2px 4px 12px #000a;
+                color: #ff2d2d;
+        }
+
+        table {
+                margin: 40px auto;
+                border-collapse: separate;
+                border-spacing: 0;
+                min-width: 600px; /* increased for extra column */
+                background: #111;
+                border-radius: 18px;
+                box-shadow: 0 8px 32px 0 rgba(255, 45, 45, 0.15), 0 1.5px 0 #2d0000;
+                overflow: hidden;
+        }
+
+        th, td {
+                padding: 18px 28px;
+                text-align: center;
+                font-size: 1.1em;
+                border-bottom: 1px solid #2d0000;
+        }
+
+        th {
+                background: linear-gradient(180deg, #2d0000 60%, #111 100%);
+                color: #ff2d2d;
+                font-weight: 700;
+                box-shadow: 0 2px 8px #0004 inset;
+                text-shadow: 1px 1px 4px #0008;
+                border-top: 1px solid #ff2d2d;
+        }
+
+        tr:last-child td {
+                border-bottom: none;
+        }
+
+        tr {
+                transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        tbody tr:hover {
+                transform: translateY(-4px) scale(1.02);
+                box-shadow: 0 6px 24px 0 rgba(255, 45, 45, 0.15);
+                background: linear-gradient(90deg, #2d0000 60%, #111 100%);
+        }
+
+        td {
+                color: #fff;
+                text-shadow: 0 1px 2px #0006;
+        }
+</style>
+<body>
+    <h1>League Table</h1>
+<div style="overflow-x:auto;">
+        <table border="1" style="min-width: 200px; font-size: 0.7em;">
+                <thead>
+                        <tr>
+                                <th>Pos</th>
+                                <th>Player</th>
+                                <th>P</th>
+                                <th>W</th>
+                                <th>L</th>
+                                <th>F</th>
+                                <th>A</th>
+                                <th>+/-</th>
+                                <th>Pts</th>
+                        </tr>
+                </thead>
+                <tbody id="leagueTable"></tbody>
+        </table>
+</div>
+
+    <div style="text-align: center; margin-top: 10px;">
+        <button onclick="window.location.href='index.html'" style="
+            background: linear-gradient(90deg, #2d0000 60%, #111 100%);
+            color: #ff2d2d;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 32px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #0004;
+            margin-bottom: 20px;
+            transition: background 0.2s, color 0.2s, transform 0.1s;
+        " onmouseover="this.style.background='#ff2d2d';this.style.color='#111';" onmouseout="this.style.background='linear-gradient(90deg, #2d0000 60%, #111 100%)';this.style.color='#ff2d2d';">
+            ← Back
+        </button>
+    </div>
+
+<script type="module">
+import { db, ref, onValue } from './firebase.js';
+
+const leagueTable = document.getElementById("leagueTable");
+
+// Listen for changes on the 'leagueTable' node in Firebase Realtime Database
+onValue(ref(db, "leagueTable"), snapshot => {
+        leagueTable.innerHTML = "";
+        const players = [];
+
+        snapshot.forEach(child => {
+                const playerData = child.val();
+                // If playerData has a 'name' property, use it; otherwise, use the key
+                const playerName = playerData.name || child.key;
+                players.push({
+                        name: playerName,
+                        played: playerData.played || 0,
+                        wins: playerData.win || 0,
+                        losses: playerData.loss || 0,
+                        scoreAgainst: playerData.goalsAgainst || 0,
+                        scoreFor: playerData.goalsFor || 0,
+                        difference: playerData.goalDifference || 0,
+                        points: playerData.points || 0
+                });
+        });
+
+        // Sort by points descending, then difference
+        players.sort((a, b) => {
+                const pointsDiff = b.points - a.points;
+                if (pointsDiff !== 0) return pointsDiff;
+                return b.difference - a.difference;
+        });
+
+        players.forEach(player => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                        <td data-label="Pos">${players.indexOf(player) + 1}</td>
+                        <td data-label="Player">${player.name}</td>
+                        <td data-label="Played">${player.played}</td>
+                        <td data-label="Wins">${player.wins}</td>
+                        <td data-label="Losses">${player.losses}</td>
+                        <td data-label="Score For">${player.scoreFor}</td>
+                        <td data-label="Score Against">${player.scoreAgainst}</td>
+                        <td data-label="Difference">${player.difference}</td>
+                        <td data-label="Points">${player.points}</td>
+                `;
+                leagueTable.appendChild(row);
+        });
+});
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@media (max-width: 700px) {
+        h1 {
+                font-size: 1.5em;
+                margin-top: 20px;
+        }
+        table {
+                min-width: unset;
+                width: 95vw;
+                font-size: 0.95em;
+        }
+        th, td {
+                padding: 10px 6px;
+                font-size: 0.98em;
+        }
+}
+@media (max-width: 480px) {
+        table, thead, tbody, th, td, tr {
+                display: block;
+                width: 100%;
+        }
+        thead tr {
+                display: none;
+        }
+        tr {
+                margin-bottom: 18px;
+                box-shadow: 0 2px 8px #0002;
+                border-radius: 10px;
+                background: #111;
+        }
+        td {
+                text-align: right;
+                padding-left: 50%;
+                position: relative;
+                border-bottom: 1px solid #2d0000;
+                font-size: 1em;
+        }
+        td:before {
+                position: absolute;
+                left: 12px;
+                top: 12px;
+                width: 45%;
+                white-space: nowrap;
+                font-weight: bold;
+                color: #ff2d2d;
+                text-align: left;
+                content: attr(data-label);
+                text-shadow: none;
+        }
+}
+@media (max-width: 375px) {
+        h1 {
+                font-size: 1.1em;
+                margin-top: 10px;
+        }
+        table {
+                font-size: 0.85em;
+        }
+        td {
+                padding-left: 40%;
+                font-size: 0.95em;
+        }
+        td:before {
+                left: 8px;
+                top: 8px;
+                font-size: 0.95em;
+        }
+}
+@media (max-width: 340px) {
+        h1 {
+                font-size: 1em;
+        }
+        td, td:before {
+                font-size: 0.9em;
+        }
+}
+</style>
+
+<style>
+@media (max-width: 340px) {
+    table {
+        font-size: 0.7em;
+        width: 100vw;
+        min-width: unset;
+    }
+    td, td:before {
+        font-size: 0.8em;
+        padding-left: 30%;
+    }
+    h1 {
+        font-size: 0.8em;
+    }
+}
+
+@media (max-width: 300px) {
+    table {
+        font-size: 0.6em;
+        width: 100vw;
+        min-width: unset;
+    }
+    td, td:before {
+        font-size: 0.7em;
+        padding-left: 20%;
+    }
+    h1 {
+        font-size: 0.7em;
+    }
+}
+</style>
+</body>
+</html>

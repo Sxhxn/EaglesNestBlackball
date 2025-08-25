@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Match Results</title>
+  <meta charset="UTF-8" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a0005; /* deep black-red */
+      color: #fff0f3; /* very light pinkish white */
+      margin: 0;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      color: #ff2d2d; /* bright red */
+      margin-bottom: 30px;
+      text-shadow: 0 2px 8px #000;
+    }
+
+    .date-group {
+      margin-top: 40px;
+    }
+
+    .date-heading {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ff5a5a; /* lighter red */
+      margin: 30px 0 10px;
+      text-align: left;
+      border-bottom: 2px solid #b30000; /* dark red */
+      padding-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 30px;
+      border-collapse: collapse;
+      background: #2d0008; /* dark reddish-black */
+      box-shadow: 0 0 12px rgba(255, 45, 45, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid #440008; /* dark red-black */
+    }
+
+    th {
+      background: linear-gradient(90deg, #ff2d2d, #b30000); /* red to dark red */
+      color: #1a0005; /* black-red */
+      font-weight: bold;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #440008;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(255, 45, 45, 0.08); /* subtle red highlight */
+    }
+  </style>
+</head>
+<body>
+  <h1>Match Results</h1>
+  <div id="resultsContainer">
+  <h2 class="text-xl font-bold mb-2">Match Results</h2>
+  <table id="results-table" class="min-w-full border text-sm">
+    <thead>
+      <tr class="bg-gray-200">
+        <th class="border px-2 py-1">Match</th>
+        <th class="border px-2 py-1">Team 1</th>
+        <th class="border px-2 py-1">Score</th>
+        <th class="border px-2 py-1">Team 2</th>
+        <th class="border px-2 py-1">Score</th>
+        <th class="border px-2 py-1">Winner</th>
+      </tr>
+    </thead>
+    <tbody id="results-body"></tbody>
+  </table>
+</div>
+
+
+  <div style="max-width:900px;margin:0 auto 20px;">
+    <button onclick="window.location.href='index.html'" style="
+      background: linear-gradient(90deg, #ff2d2d, #b30000);
+      color: #fff0f3;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #44000844;
+      margin-bottom: 20px;
+      transition: background 0.2s;
+    " onmouseover="this.style.background='linear-gradient(90deg,#b30000,#ff2d2d)'" onmouseout="this.style.background='linear-gradient(90deg,#ff2d2d,#b30000)'">
+      ← Back
+    </button>
+  </div>
+
+  <script>
+    // Firebase config
+const firebaseConfig = {
+  apiKey: "AIzaSyC7ljadgaMR3ItVoTajLV111IscnbpXxhs",
+  authDomain: "eagles8ball-e5827.firebaseapp.com",
+  databaseURL: "https://eagles8ball-e5827-default-rtdb.firebaseio.com",
+  projectId: "eagles8ball-e5827",
+  storageBucket: "eagles8ball-e5827.firebasestorage.app",
+  messagingSenderId: "262907726749",
+  appId: "1:262907726749:web:b80ffdc1ef2ffbd0b87d74",
+  measurementId: "G-C76DBPP3HT"
+};
+
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const resultsContainer = document.getElementById("resultsContainer");
+
+
+    function displayResults() {
+    const resultsRef = firebase.database().ref("results");
+
+    resultsRef.once("value", (snapshot) => {
+      resultsContainer.innerHTML = ""; // Clear any existing content
+
+      if (!snapshot.exists()) {
+        resultsContainer.innerHTML = "<p>No results available.</p>";
+        return;
+      }
+
+      const results = snapshot.val();
+      const groupedByDate = {};
+
+      // Group results by date
+      Object.entries(results).forEach(([matchId, data]) => {
+        const date = data.date || "Unknown Date";
+        if (!groupedByDate[date]) groupedByDate[date] = [];
+        groupedByDate[date].push(data);
+      });
+
+      // Sort dates (latest first)
+      const sortedDates = Object.keys(groupedByDate).sort((a, b) => new Date(b) - new Date(a));
+
+      sortedDates.forEach((date) => {
+        const dateGroup = document.createElement("div");
+        dateGroup.className = "date-group";
+
+        const heading = document.createElement("div");
+        heading.className = "date-heading";
+        heading.textContent = date;
+        dateGroup.appendChild(heading);
+
+        const table = document.createElement("table");
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>Match</th>
+              <th>Player 1</th>
+              <th>Score</th>
+              <th>Player 2</th>
+              <th>Score</th>
+              <th>Winner</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        `;
+
+        const tbody = table.querySelector("tbody");
+
+        groupedByDate[date].forEach((match) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${match.date}</td>
+            <td>${match.team1}</td>
+            <td>${match.score1}</td>
+            <td>${match.team2}</td>
+            <td>${match.score2}</td>
+            <td class="font-bold" style="color: #66ff66">${match.winner}</td>
+          `;
+          tbody.appendChild(row);
+        });
+
+        dateGroup.appendChild(table);
+        resultsContainer.appendChild(dateGroup);
+      });
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    displayResults();
+  });
+</script>
+
+
+</body>
+</html>
